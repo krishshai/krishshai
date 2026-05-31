@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krish Furniture</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brown-dark: #3B2507;
+    --brown-mid: #7C4A1E;
+    --brown-warm: #A0622A;
+    --brown-light: #C8865A;
+    --cream: #F5ECD7;
+    --cream-light: #FBF5E9;
+    --cream-dark: #E8D5B7;
+    --text-dark: #2A1A08;
+    --text-mid: #5C3D20;
+    --gold: #B8860B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(59, 37, 7, 0.96);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6vw;
+    height: 68px;
+    border-bottom: 1px solid rgba(200,134,90,0.3);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.5px;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--brown-light); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream-dark);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--brown-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(160deg, rgba(59,37,7,0.82) 0%, rgba(122,74,30,0.55) 60%, rgba(200,134,90,0.2) 100%),
+      url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1800&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 0 8vw;
+    padding-top: 68px;
+  }
+
+  .hero-content { max-width: 620px; }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--cream-light);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--brown-light);
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--cream-dark);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--brown-warm);
+    color: var(--cream-light);
+    padding: 0.9rem 2.5rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--brown-mid); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-block;
+    border: 1.5px solid var(--cream);
+    color: var(--cream);
+    padding: 0.9rem 2.5rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    margin-left: 1rem;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--brown-dark);
+    color: var(--cream);
+    padding: 5rem 8vw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-strip h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 600;
+    color: var(--cream-light);
+    line-height: 1.3;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-strip h2 span { color: var(--brown-light); }
+
+  .about-strip p {
+    color: var(--cream-dark);
+    font-weight: 300;
+    line-height: 1.9;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .about-right { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  .stat-box {
+    background: rgba(200,134,90,0.12);
+    border: 1px solid rgba(200,134,90,0.25);
+    border-radius: 4px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--brown-light);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cream-dark);
+    margin-top: 0.3rem;
+    font-weight: 300;
+  }
+
+  /* ── PRODUCTS SECTION ── */
+  .products {
+    padding: 6rem 8vw;
+    background: var(--cream-light);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--brown-warm);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.25;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--brown-warm);
+    margin: 1.2rem auto 0;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--cream-dark);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(59,37,7,0.12);
+  }
+
+  .product-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: var(--cream-dark);
+  }
+
+  .product-info { padding: 1.4rem; }
+
+  .product-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .product-info p {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .product-tag {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--brown-mid);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2px;
+    margin-bottom: 0.7rem;
+  }
+
+  /* ── WHY US ── */
+  .why-us {
+    background: var(--cream);
+    padding: 6rem 8vw;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .feature {
+    text-align: center;
+  }
+
+  .feature-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--brown-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+  }
+
+  .feature-icon svg { width: 28px; height: 28px; fill: var(--brown-light); }
+
+  .feature h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .feature p {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--brown-dark);
+    padding: 6rem 8vw;
+    color: var(--cream);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 600;
+    color: var(--cream-light);
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+
+  .contact h2 span { color: var(--brown-light); }
+
+  .contact > .contact-grid > div > p {
+    color: var(--cream-dark);
+    font-weight: 300;
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(200,134,90,0.15);
+    border: 1px solid rgba(200,134,90,0.3);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg { width: 20px; height: 20px; fill: var(--brown-light); }
+
+  .contact-info-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brown-light);
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-info-value {
+    font-size: 1rem;
+    color: var(--cream);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .contact-info-value a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .contact-info-value a:hover { color: var(--brown-light); }
+
+  /* map placeholder */
+  .map-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(200,134,90,0.2);
+    border-radius: 4px;
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--cream-dark);
+    font-size: 0.9rem;
+    font-weight: 300;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .map-box svg { width: 48px; height: 48px; fill: var(--brown-light); opacity: 0.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1E0F02;
+    color: var(--cream-dark);
+    text-align: center;
+    padding: 2rem 8vw;
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    border-top: 1px solid rgba(200,134,90,0.15);
+  }
+
+  footer strong {
+    color: var(--brown-light);
+    font-weight: 400;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* WhatsApp float btn */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 18px rgba(37,211,102,0.4);
+    z-index: 999;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); }
+  .whatsapp-float svg { width: 30px; height: 30px; fill: white; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .about-strip, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+    .btn-outline { display: none; }
+    .hero { padding-top: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Krish <span>Furniture</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Crafted with care · Nepal</p>
+    <h1>Fine Furniture,<br><em>Timeless</em> Quality</h1>
+    <p>Handcrafted wooden furniture designed to last generations. Every piece tells a story of artistry, warmth, and enduring beauty.</p>
+    <a href="#products" class="btn-primary">Explore Our Work</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-strip" id="about">
+  <div>
+    <h2>We Build More Than <span>Furniture</span></h2>
+    <p>Krish Furniture has been a trusted name in quality wooden furniture. Every piece we craft is built with passion, precision, and the finest materials — designed to become part of your home for years to come.</p>
+    <p>From elegant dining tables to cozy bedroom sets, our craftsmen pour their heart into every joint, curve, and finish.</p>
+    <a href="#contact" class="btn-primary" style="margin-top:1rem;">Visit Our Showroom</a>
+  </div>
+  <div class="about-right">
+    <div class="stat-box">
+      <div class="stat-num">10 Lakh+</div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Solid Wood</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">7 Yrs</div>
+      <div class="stat-label">Warranty</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">Custom</div>
+      <div class="stat-label">Orders Welcome</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header">
+    <p class="section-eyebrow">Our Craftsmanship</p>
+    <h2 class="section-title">Furniture for Every Room</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Sofa Set" loading="lazy">
+      <div class="product-info">
+        <span class="product-tag">Living Room</span>
+        <h3>Sofa Sets &amp; Couches</h3>
+        <p>Elegant, comfortable sofas crafted in solid wood frames with premium upholstery for your living room.</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1549187774-b4e9b0445b41?w=600&q=80" alt="Dining Table" loading="lazy">
+      <div class="product-info">
+        <span class="product-tag">Dining Room</span>
+        <h3>Dining Tables &amp; Chairs</h3>
+        <p>Sturdy, beautifully finished dining sets built for family meals and lasting memories.</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600&q=80" alt="Bedroom Set" loading="lazy">
+      <div class="product-info">
+        <span class="product-tag">Bedroom</span>
+        <h3>Beds &amp; Bedroom Sets</h3>
+        <p>Restful, solid wood beds and matching bedroom furniture for a peaceful, warm retreat.</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-img" src="https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=600&q=80" alt="Cabinet" loading="lazy">
+      <div class="product-info">
+        <span class="product-tag">Storage</span>
+        <h3>Wardrobes &amp; Cabinets</h3>
+        <p>Spacious, finely made wardrobes and storage cabinets designed for every home's needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+  <div class="section-header">
+    <p class="section-eyebrow">Why Choose Us</p>
+    <h2 class="section-title">Built to Last a Lifetime</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2-8 2C10 0 0 6 0 6c3.34-.6 7 1 7 1 0 0-1.5 1-2 4 1-1 3-2 7-2-.5 1-1 2.5-1 4 2-1 4-1.5 4-1.5-.5 2-1.5 3-1.5 3H6.5C8.5 19 11.5 17 14 16l3-4z"/></svg>
+      </div>
+      <h3>Premium Solid Wood</h3>
+      <p>We use only high-quality, sustainably sourced wood to build furniture that ages beautifully.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.3 6.7L11 14l-3.3-3.3-1.4 1.4 4.7 4.6 6.7-6.6z"/></svg>
+      </div>
+      <h3>Quality Guaranteed</h3>
+      <p>Every piece is thoroughly inspected before delivery. We stand behind every product we sell.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 6.5l-2.5-2.5-7.5 7.5-3-3L5.5 11l5.5 5.5 10-10z"/></svg>
+      </div>
+      <h3>Custom Orders</h3>
+      <p>Need something specific? We take custom orders and build furniture tailored to your exact needs.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-1 14H5a1 1 0 0 1-1-1V7h16v10a1 1 0 0 1-1 1zM8 10h8v2H8zm0 4h5v2H8z"/></svg>
+      </div>
+      <h3>Home Delivery</h3>
+      <p>We deliver and assemble your furniture right in your home, so you can enjoy it right away.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div>
+      <h2>Come Visit <span>Our Showroom</span></h2>
+      <p>We'd love to show you our collection in person. Stop by our showroom or reach out anytime — we're happy to help you find the perfect furniture for your home.</p>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        </div>
+        <div>
+          <div class="contact-info-label">Phone &amp; WhatsApp</div>
+          <div class="contact-info-value">
+            <a href="tel:+9779801132234">+977 9801132234</a><br>
+            <a href="https://wa.me/9779801132234" target="_blank" rel="noopener">Chat on WhatsApp →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div>
+          <div class="contact-info-label">Location</div>
+          <div class="contact-info-value">Nadipur-3<br>Pokhara, Nepal</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+        </div>
+        <div>
+          <div class="contact-info-label">Opening Hours</div>
+          <div class="contact-info-value">Every Day: 7:00 AM – 7:00 PM<br>Open 7 days a week</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-box">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <div>
+        <strong style="color: var(--brown-light); font-family: 'Playfair Display', serif; font-size:1.1rem;">Find Us</strong><br><br>
+        Add your Google Maps embed here after you update the address.<br><br>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" style="color: var(--brown-light); font-size:0.85rem;">Open in Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <strong>Krish Furniture</strong> · Nadipur-3, Pokhara, Nepal · All rights reserved.</p>
+</footer>
+
+<!-- WhatsApp Float -->
+<a class="whatsapp-float" href="https://wa.me/9779801132234" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
