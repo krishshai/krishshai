@@ -47,7 +47,6 @@ h1 i { display: inline-block; font-style: normal; font-variation-settings: "wght
 .hero .perch { position: absolute; right: 9vw; bottom: clamp(8rem, 19vh, 12rem); width: 24rem; max-width: 36vw; height: min(66svh, 44vw); }
 .top { display: flex; justify-content: space-between; align-items: flex-end; }
 .top .perch { width: 11rem; height: 14rem; margin: -6rem 3vw 0 0; flex: none; }
-.work-top .perch { margin-right: calc(36% + 5rem); margin-bottom: calc(-1 * clamp(2rem, 5vw, 4rem)); }
 .skills .top .perch { margin-bottom: calc(-1 * clamp(2rem, 4vw, 3rem)); }
 .end { position: relative; }
 .end .perch { position: absolute; right: 6vw; bottom: 100%; width: 11rem; height: 14rem; }
@@ -56,30 +55,23 @@ nav button { font: inherit; font-weight: 600; color: var(--blue); background: no
 nav button:hover { text-decoration: underline; }
 :lang(ne) h2, :lang(ne) h3, :lang(ne) .intro p { letter-spacing: 0; line-height: 1.35; }
 
-/* Work */
-.project { display: grid; grid-template-columns: 7fr 4fr; gap: 2rem clamp(2rem, 5vw, 5rem); margin-top: clamp(2rem, 5vw, 4rem); align-items: end; }
-.demo { background: var(--pale); padding: clamp(1.5rem, 3vw, 2.5rem); }
-.project .price { margin: 0 0 1.5rem; max-width: none; color: var(--blue); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.25rem; }
-.price output { font-weight: 650; font-size: clamp(3.25rem, 9vw, 7.5rem); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
-.price s { font-size: 1.5rem; color: var(--grey); }
-.demo fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-.demo fieldset label { background: #fff; padding: .55rem 1.1rem; border-radius: 99px; font-weight: 600; cursor: pointer; }
-.demo fieldset label:has(:checked) { background: var(--blue); color: #fff; }
-.demo fieldset label:has(:focus-visible) { outline: 3px solid #000; outline-offset: 2px; }
-.demo fieldset input { position: absolute; opacity: 0; pointer-events: none; }
-.slide { display: flex; gap: 1rem; align-items: center; font-weight: 600; }
-input[type=range] { flex: 1; min-width: 0; height: 2.5rem; accent-color: var(--blue); cursor: pointer; }
-.project p, .row p { color: var(--grey); margin: .75rem 0 1.5rem; max-width: 42ch; }
-.row { border-top: 1px solid var(--line); padding: 1.5rem 0; display: grid; grid-template-columns: 7fr 4fr; gap: .5rem clamp(2rem, 5vw, 5rem); }
-.row p { margin: 0 0 .75rem; }
-.project + .row { margin-top: clamp(3rem, 6vw, 5rem); }
-
 /* Skills */
-.skills { padding-top: 0; }
-.skills dl { margin-top: clamp(2rem, 4vw, 3rem); }
-.skills dl div { display: grid; grid-template-columns: 11rem 1fr; gap: .5rem 2rem; align-items: baseline; border-top: 1px solid var(--line); padding: 1.5rem 0; }
-.skills dt { color: var(--grey); }
-.skills dd { margin: 0; font-weight: 500; font-size: clamp(1.6rem, 4vw, 3.25rem); line-height: 1.15; letter-spacing: -.03em; }
+.group { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem 2rem; border-top: 1px solid var(--line); padding: 2.5rem 0 3rem; }
+.top + .group { margin-top: clamp(2rem, 4vw, 3rem); }
+.group h3 { font-size: 1.125rem; font-weight: 400; letter-spacing: 0; color: var(--grey); }
+.logos { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 2.5rem clamp(1.75rem, 4vw, 3.5rem); }
+.logos li { --size: clamp(5rem, 9vw, 8rem); width: var(--size); text-align: center; font-weight: 600; perspective: 700px; cursor: pointer; }
+
+/* Each logo is a stack of thin slices, which makes a solid 3D block */
+.block { position: relative; height: var(--size); margin-bottom: 1.1rem; transform-style: preserve-3d; animation: sway 6s ease-in-out infinite alternate; animation-delay: calc(var(--n) * -1.3s); }
+.block > * { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 23.5%; }
+.block i { background: var(--side); transform: translateZ(calc(var(--z) * 1.5px)); }
+.block img { transform: translateZ(17px); }
+.block img + img { transform: translateZ(-17px) rotateY(180deg); }
+.logos li.turn .block { animation: turn .9s cubic-bezier(.3, .7, .3, 1); }
+@keyframes sway { from { transform: rotateX(-14deg) rotateY(-32deg); } to { transform: rotateX(12deg) rotateY(32deg); } }
+@keyframes turn { from { transform: rotateX(0) rotateY(0); } to { transform: rotateX(0) rotateY(360deg); } }
+@media (prefers-reduced-motion: reduce) { .block, .logos li.turn .block { animation: none; transform: rotateX(-12deg) rotateY(-26deg); } }
 
 /* Studies and contact */
 .end { background: var(--blue); color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem clamp(2rem, 5vw, 5rem); }
@@ -90,13 +82,12 @@ input[type=range] { flex: 1; min-width: 0; height: 2.5rem; accent-color: var(--b
 footer { background: var(--blue); color: #fff; padding: 0 var(--gap) 2rem; }
 
 @media (max-width: 760px) {
-  .intro, .project, .row, .end { grid-template-columns: minmax(0, 1fr); }
-  .skills dl div { grid-template-columns: 1fr; }
+  .intro, .group, .end { grid-template-columns: minmax(0, 1fr); }
   nav { gap: 1rem; font-size: 1rem; }
   nav .far { display: none; }
   h1 { margin: 1rem 0 0 -.045em; }
   .hero .perch { position: static; flex: 1; min-height: 16rem; width: 100%; max-width: none; margin: -2rem 0 1.5rem; }
-  .work-top .perch, .top .perch { width: 8rem; height: 10rem; margin-right: 0; }
+  .top .perch { width: 8rem; height: 10rem; margin-right: 0; }
   .end .perch { width: 7rem; height: 8.5rem; right: 1rem; }
   .skills { padding-bottom: 10rem; }
   .intro .button { justify-self: start; }
@@ -110,9 +101,8 @@ footer { background: var(--blue); color: #fff; padding: 0 var(--gap) 2rem; }
 
 <div class="hero">
   <nav aria-label="Main">
-    <a href="#work">Work</a>
     <a href="#skills">Skills</a>
-    <a class="far" href="#studies">Studies</a>
+    <a href="#studies">Studies</a>
     <a class="far" href="https://github.com/krishshai">GitHub</a>
     <time id="clock"></time>
     <button id="lang" type="button" lang="ne">नेपाली</button>
@@ -121,60 +111,16 @@ footer { background: var(--blue); color: #fff; padding: 0 var(--gap) 2rem; }
   <i class="perch" data-pose="wave"></i>
   <div class="intro">
     <p>I'm a BIT student in Pokhara, Nepal, learning to build websites from front to back.</p>
-    <a class="button" href="#work">See my work</a>
+    <a class="button" href="#skills">See my skills</a>
   </div>
 </div>
 
 <main>
-<section id="work">
-  <div class="top work-top"><h2>Work</h2><i class="perch" data-pose="stand"></i></div>
-  <article class="project">
-    <form class="demo" id="demo">
-      <p class="price"><output id="final" aria-live="polite"></output><s id="full"></s></p>
-      <fieldset aria-label="Discount">
-        <label><input type="radio" name="off" value="0.8" checked>Festival, 20% off</label>
-        <label><input type="radio" name="off" value="0.9">Seasonal, 10% off</label>
-        <label><input type="radio" name="off" value="1">No discount</label>
-      </fieldset>
-      <label class="slide">Price <input type="range" id="price" min="500" max="5000" step="50" value="2500"></label>
-    </form>
-    <div>
-      <h3>Discount calculator</h3>
-      <p>Pick a discount and the price follows. I wrote the original in C#, where each discount is a method passed in as a delegate.</p>
-      <a class="button" href="https://github.com/krishshai/C-Sharp/tree/main/Week%206/DelegatesAndLINQ">See the C# code</a>
-    </div>
-  </article>
-
-  <!-- To add a project, copy one whole "row" block and change the text and link -->
-  <article class="row">
-    <h3>Blazor and MAUI app</h3>
-    <div>
-      <p>An app with its own profile page, made with .NET MAUI and Blazor.</p>
-      <a href="https://github.com/krishshai/C-Sharp/tree/main/Week%207/MauiBlazorHybrid">See the code</a>
-    </div>
-  </article>
-  <article class="row">
-    <h3>Object-oriented programming</h3>
-    <div>
-      <p>A bank account, vehicles and devices that show encapsulation, inheritance, abstraction and polymorphism.</p>
-      <a href="https://github.com/krishshai/C-Sharp/tree/main/Week%205/OOPPrinciples">See the code</a>
-    </div>
-  </article>
-  <article class="row">
-    <h3>Classes and methods</h3>
-    <div>
-      <p>Constructors, records, enums and the different ways to pass a value into a method.</p>
-      <a href="https://github.com/krishshai/C-Sharp/tree/main/W4/ClassObjectMethods">See the code</a>
-    </div>
-  </article>
-</section>
-
 <section class="skills" id="skills">
   <div class="top"><h2>Skills</h2><i class="perch" data-pose="code"></i></div>
-  <dl>
-    <div><dt>Front end</dt><dd>HTML, CSS, JavaScript, React</dd></div>
-    <div><dt>Back end</dt><dd>Node.js, Python, Django, C#, .NET</dd></div>
-  </dl>
+  <!-- To add a skill, add one line to SKILLS in the script below -->
+  <div class="group"><h3>Front end</h3><ul class="logos" id="front"></ul></div>
+  <div class="group"><h3>Back end</h3><ul class="logos" id="back"></ul></div>
 </section>
 </main>
 
@@ -204,16 +150,20 @@ nameEl.addEventListener('pointermove', e => {
 });
 ['pointerleave', 'pointercancel'].forEach(n => nameEl.addEventListener(n, () => letters.forEach(l => l.removeAttribute('style'))));
 
-// The discount calculator
-const demo = document.getElementById('demo'), price = document.getElementById('price');
-const rupees = n => 'Rs. ' + Math.round(n).toLocaleString('en-IN');
-function calculate() {
-  document.getElementById('final').textContent = rupees(price.value * demo.off.value);
-  document.getElementById('full').textContent = demo.off.value === '1' ? '' : rupees(price.value);
+// 3D logos: [name, icon file, colour of the sides]
+const SKILLS = {
+  front: [['HTML', 'HTML', '#A83612'], ['CSS', 'CSS', '#01588C'], ['JavaScript', 'JavaScript', '#B8A42C'], ['React', 'React-Dark', '#12151D']],
+  back: [['Node.js', 'NodeJS-Dark', '#12151D'], ['Python', 'Python-Dark', '#12151D'], ['Django', 'Django', '#041A11'], ['C#', 'CS', '#6B2A7C'], ['.NET', 'DotNet', '#37199C']]
+};
+const slices = Array.from({ length: 23 }, (_, i) => '<i style="--z:' + (i - 11) + '"></i>').join('');
+let count = 0;
+for (const id in SKILLS) for (const [name, icon, side] of SKILLS[id]) {
+  const li = document.createElement('li'), img = '<img src="https://cdn.jsdelivr.net/gh/tandpfun/skill-icons@main/icons/' + icon + '.svg" alt="">';
+  li.innerHTML = '<div class="block" style="--n:' + count++ + ';--side:' + side + '">' + slices + img + img + '</div>' + name;
+  for (const type of ['pointerenter', 'click']) li.addEventListener(type, () => li.classList.add('turn'));
+  li.addEventListener('animationend', () => li.classList.remove('turn'));
+  document.getElementById(id).append(li);
 }
-demo.addEventListener('input', calculate);
-demo.addEventListener('submit', e => e.preventDefault());
-calculate();
 
 // Clock in Pokhara
 const clock = document.getElementById('clock');
@@ -222,24 +172,15 @@ tick(); setInterval(tick, 10000);
 
 // English and Nepali. Left side: the English text on the page. Right side: its Nepali
 const NEPALI = {
-  'Work': 'काम', 'Skills': 'सीप', 'Studies': 'पढाइ', 'GitHub': 'GitHub',
+  'Skills': 'सीप', 'Studies': 'पढाइ', 'GitHub': 'GitHub',
   "I'm a BIT student in Pokhara, Nepal, learning to build websites from front to back.": 'म पोखरामा BIT पढ्दै छु र वेबसाइट सुरुदेखि अन्त्यसम्म बनाउन सिक्दै छु।',
-  'See my work': 'मेरो काम हेर्नुहोस्',
-  'Discount calculator': 'छुट क्याल्कुलेटर',
-  'Pick a discount and the price follows. I wrote the original in C#, where each discount is a method passed in as a delegate.': 'छुट छान्नुहोस्, मूल्य आफैँ बदलिन्छ। यो मैले पहिले C# मा लेखेको थिएँ, जहाँ हरेक छुट delegate बाट पठाइने method हो।',
-  'See the C# code': 'C# कोड हेर्नुहोस्', 'See the code': 'कोड हेर्नुहोस्',
-  'Blazor and MAUI app': 'Blazor र MAUI एप',
-  'An app with its own profile page, made with .NET MAUI and Blazor.': 'प्रोफाइल पेज भएको एप, .NET MAUI र Blazor मा बनाएको।',
-  'Object-oriented programming': 'Object-oriented programming',
-  'A bank account, vehicles and devices that show encapsulation, inheritance, abstraction and polymorphism.': 'बैंक खाता, सवारी साधन र उपकरणका उदाहरणबाट encapsulation, inheritance, abstraction र polymorphism।',
-  'Classes and methods': 'Class र method',
-  'Constructors, records, enums and the different ways to pass a value into a method.': 'Constructor, record, enum र method मा मान पठाउने विभिन्न तरिका।',
+  'See my skills': 'मेरो सीप हेर्नुहोस्',
   'Front end': 'फ्रन्ट एन्ड', 'Back end': 'ब्याक एन्ड',
   'Bachelor of Information Technology at Informatics College, Pokhara.': 'इन्फर्मेटिक्स कलेज, पोखरामा Bachelor of Information Technology।',
   'Follow along': 'सँगै हेर्नुहोस्',
   'I put my projects on GitHub as I build them.': 'म आफ्ना प्रोजेक्ट बनाउँदै GitHub मा राख्छु।'
 };
-const words = [...document.querySelectorAll('nav a, h2, h3, main p, .intro p, .end p, .button, .row a, dt')].filter(e => NEPALI[e.textContent]).map(e => [e, e.textContent]);
+const words = [...document.querySelectorAll('nav a, h2, h3, .intro p, .end p, .button')].filter(e => NEPALI[e.textContent]).map(e => [e, e.textContent]);
 const lang = document.getElementById('lang');
 lang.addEventListener('click', () => {
   const nepali = document.documentElement.lang !== 'ne';
