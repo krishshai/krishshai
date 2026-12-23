@@ -12,10 +12,6 @@
 
 I'm a BIT student at Informatics College, Pokhara. I like learning by building, and I work across the front end and the back end.
 
-### Currently building
-
-**Krish Furniture** &nbsp;·&nbsp; `in progress`
-
 ### Tech stack
 
 | | |
