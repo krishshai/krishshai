@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krish Shai | Web developer in Pokhara</title>
+<meta name="description" content="Krish Shai is a BIT student in Pokhara, Nepal, building websites with React, Node.js, Django and .NET.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="Krish Shai">
+<meta property="og:description" content="BIT student in Pokhara, building websites front to back.">
+<meta property="og:url" content="https://krishshai.com.np/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://krishshai.com.np/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232438E8'/%3E%3Cpath d='M8 6h5v8l7-8h6l-8 9 8 11h-6l-7-9v9H8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+/* Change these to restyle the whole site */
+:root { --blue: #2438E8; --ink: #000; --grey: #5A5D66; --line: #D9DBE1; --pale: #EEF0FB; --gap: clamp(1.25rem, 4vw, 4rem); }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.125rem/1.55 Archivo, system-ui, sans-serif; color: var(--ink); background: #fff; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+h2 { font-weight: 600; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1; letter-spacing: -.035em; }
+h3 { font-weight: 600; font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.15; letter-spacing: -.02em; }
+section { padding: clamp(4rem, 9vw, 8rem) var(--gap); }
+
+/* Opening screen */
+.hero { min-height: 100svh; display: flex; flex-direction: column; padding: 0 var(--gap) clamp(1.5rem, 4vw, 3rem); }
+nav { display: flex; gap: 1.5rem; padding: 1.25rem 0; }
+nav a { text-decoration: none; padding: .35rem 0; }
+nav a:last-child { margin-left: auto; }
+nav a:hover { text-decoration: underline; }
+h1 { margin: auto 0 auto -.045em; padding: 1.5rem 0; font-size: clamp(5.5rem, 23vw, 25rem); line-height: .8; letter-spacing: -.045em; cursor: default; touch-action: pan-y; }
+h1 span { display: block; white-space: nowrap; }
+h1 i { display: inline-block; font-style: normal; font-variation-settings: "wght" var(--wg, 560), "wdth" var(--wd, 96); }
+.intro { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 3rem; align-items: end; }
+.intro p { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.35; letter-spacing: -.01em; max-width: 34ch; }
+.button { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; padding: .9rem 1.6rem; border-radius: 99px; }
+.button:hover { background: #000; }
+
+/* Work */
+.project { display: grid; grid-template-columns: 7fr 4fr; gap: 2rem clamp(2rem, 5vw, 5rem); margin-top: clamp(2rem, 5vw, 4rem); align-items: end; }
+.demo { background: var(--pale); padding: 1.25rem 1.5rem; }
+.demo svg { display: block; width: 100%; height: auto; }
+.demo text { font: 600 26px Archivo, sans-serif; }
+.demo label { display: flex; gap: 1rem; align-items: center; font-weight: 600; }
+input[type=range] { flex: 1; min-width: 0; height: 2.5rem; accent-color: var(--blue); cursor: pointer; }
+.project p, .row p { color: var(--grey); margin: .75rem 0 1.5rem; max-width: 42ch; }
+.row { border-top: 1px solid var(--line); margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.5rem; display: grid; grid-template-columns: 7fr 4fr; gap: .5rem clamp(2rem, 5vw, 5rem); }
+.row p { margin: 0 0 .75rem; }
+
+/* Skills */
+.skills { padding-top: 0; }
+.skills dl { margin-top: clamp(2rem, 4vw, 3rem); }
+.skills div { display: grid; grid-template-columns: 11rem 1fr; gap: .5rem 2rem; align-items: baseline; border-top: 1px solid var(--line); padding: 1.5rem 0; }
+.skills dt { color: var(--grey); }
+.skills dd { margin: 0; font-weight: 500; font-size: clamp(1.6rem, 4vw, 3.25rem); line-height: 1.15; letter-spacing: -.03em; }
+
+/* Studies and contact */
+.end { background: var(--blue); color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem clamp(2rem, 5vw, 5rem); }
+.end :focus-visible { outline-color: #fff; }
+.end p { font-size: 1.25rem; max-width: 34ch; margin: 1.25rem 0 1.75rem; }
+.end .button { background: #fff; color: var(--blue); }
+.end .button:hover { background: #000; color: #fff; }
+footer { background: var(--blue); color: #fff; padding: 0 var(--gap) 2rem; }
+
+@media (max-width: 760px) {
+  .intro, .project, .row, .end { grid-template-columns: minmax(0, 1fr); }
+  .skills div { grid-template-columns: 1fr; }
+  .intro .button { justify-self: start; }
+  h1 { font-size: clamp(5rem, 30vw, 12rem); }
+}
+@media (prefers-reduced-motion: no-preference) { h1 i { transition: font-variation-settings .25s ease-out; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#studies">Studies</a>
+    <a href="https://github.com/krishshai">GitHub</a>
+  </nav>
+  <h1 id="name" aria-label="Krish Shai"><span aria-hidden="true">Krish</span><span aria-hidden="true">Shai</span></h1>
+  <div class="intro">
+    <p>I'm a BIT student in Pokhara, Nepal, learning to build websites from front to back.</p>
+    <a class="button" href="#work">See my work</a>
+  </div>
+</div>
+
+<main>
+<section id="work">
+  <h2>Work</h2>
+  <article class="project">
+    <div class="demo">
+      <svg id="table" viewBox="0 0 640 300" role="img" aria-label="Table drawing that follows the slider"></svg>
+      <label>Table width <input type="range" id="width" min="3" max="8" step="0.5" value="6"></label>
+    </div>
+    <div>
+      <h3>Krish Furniture</h3>
+      <p>A website for a furniture shop in Pokhara. Customers set the size they need, see it drawn to scale, and send it to the shop on WhatsApp.</p>
+      <a class="button" href="furniture/">Open the website</a>
+    </div>
+  </article>
+
+  <!-- To add a project, copy this whole "row" block and change the text and link -->
+  <article class="row">
+    <h3>C#</h3>
+    <div>
+      <p>My C# code from my studies.</p>
+      <a href="https://github.com/krishshai/C-Sharp">See the code on GitHub</a>
+    </div>
+  </article>
+</section>
+
+<section class="skills" id="skills">
+  <h2>Skills</h2>
+  <dl>
+    <div><dt>Front end</dt><dd>HTML, CSS, JavaScript, React</dd></div>
+    <div><dt>Back end</dt><dd>Node.js, Python, Django, C#, .NET</dd></div>
+  </dl>
+</section>
+</main>
+
+<section class="end">
+  <div id="studies">
+    <h2>Studies</h2>
+    <p>Bachelor of Information Technology at Informatics College, Pokhara.</p>
+  </div>
+  <div>
+    <h2>Follow along</h2>
+    <p>I put my projects on GitHub as I build them.</p>
+    <a class="button" href="https://github.com/krishshai">github.com/krishshai</a>
+  </div>
+</section>
+<footer>© 2026 Krish Shai</footer>
+
+<script>
+// The letters of the name get heavier and wider near the pointer
+const nameEl = document.getElementById('name');
+nameEl.querySelectorAll('span').forEach(line => { line.innerHTML = [...line.textContent].map(c => `<i>${c}</i>`).join(''); });
+const letters = [...nameEl.querySelectorAll('i')];
+nameEl.addEventListener('pointermove', e => {
+  const reach = nameEl.offsetHeight * .6;
+  const near = letters.map(l => { const r = l.getBoundingClientRect(); return Math.max(0, 1 - Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2) / reach); });
+  letters.forEach((l, i) => { l.style.setProperty('--wg', Math.round(300 + near[i] * 600)); l.style.setProperty('--wd', Math.round(80 + near[i] * 40)); });
+});
+['pointerleave', 'pointercancel'].forEach(n => nameEl.addEventListener(n, () => letters.forEach(l => l.removeAttribute('style'))));
+
+// The table in the project preview
+const slider = document.getElementById('width');
+function drawTable() {
+  const ft = +slider.value, w = ft * 68, x = 320 - w / 2, whole = Math.floor(ft);
+  document.getElementById('table').innerHTML =
+    `<path d="M0 240H640" stroke="#000" stroke-width="2"/>
+     <g fill="#2438E8"><rect x="${x}" y="70" width="${w}" height="18"/><rect x="${x + 20}" y="88" width="22" height="152"/><rect x="${x + w - 42}" y="88" width="22" height="152"/></g>
+     <rect x="${x + 42}" y="88" width="${w - 84}" height="24" fill="#1626A8"/>
+     <path d="M${x} 40H${x + w}M${x} 32v16M${x + w} 32v16" stroke="#000" stroke-width="2"/>
+     <text x="320" y="26" text-anchor="middle">${whole} ft${ft % 1 ? ' 6 in' : ''}</text>`;
+}
+slider.addEventListener('input', drawTable);
+drawTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krish Furniture | Solid wood furniture made to size in Pokhara</title>
+<meta name="description" content="Solid wood tables, beds, wardrobes and sofas made to your size in Nadipur, Pokhara. Choose a size and send it to us on WhatsApp.">
+<meta name="theme-color" content="#17402F">
+<meta property="og:title" content="Krish Furniture">
+<meta property="og:description" content="Solid wood furniture made to your size in Pokhara.">
+<meta property="og:url" content="https://krishshai.com.np/furniture/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://krishshai.com.np/furniture/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317402F'/%3E%3Cpath d='M5 10h22v4H5zM8 14h3v11H8zM21 14h3v11h-3z' fill='%23F5B32E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Colours: change these to restyle the whole site ---------- */
+:root {
+  --green: #17402F;
+  --green-deep: #0F2E21;
+  --mist: #E6EDE8;
+  --paper: #FAFCFA;
+  --ink: #14241C;
+  --muted: #4B5F54;
+  --marigold: #F5B32E;
+  --gap: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { font: 400 1.125rem/1.6 Mukta, system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+h1, h2, h3, .logo { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
+a { color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+
+/* ---------- Header and hero ---------- */
+.top { background: var(--green); color: #fff; padding: 0 var(--gap) clamp(2.5rem, 6vw, 5rem); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 2rem; padding: 1.25rem 0; }
+.logo { font-size: 1.4rem; text-decoration: none; }
+nav { display: flex; gap: 1.5rem; }
+nav a { text-decoration: none; padding: .4rem 0; }
+nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-top: clamp(1rem, 4vw, 3rem); }
+h1 { font-size: clamp(2.75rem, 6vw, 5rem); }
+.hero p { margin-top: 1.5rem; max-width: 34ch; font-size: 1.25rem; color: #D5E3DB; }
+
+/* ---------- Size picker ---------- */
+.builder { background: var(--mist); color: var(--ink); }
+.pieces { display: grid; grid-template-columns: repeat(4, 1fr); border: 0; padding: 0; }
+.pieces label { text-align: center; padding: .8rem .25rem; cursor: pointer; background: #CFDCD4; font-weight: 600; }
+.pieces label:has(:checked) { background: var(--mist); }
+.pieces label:has(:focus-visible), .shades label:has(:focus-visible) { outline: 3px solid var(--marigold); outline-offset: -3px; }
+.pieces input, .shades input { position: absolute; opacity: 0; pointer-events: none; }
+#drawing { display: block; width: 100%; height: auto; }
+#drawing text { font: 600 21px Mukta, sans-serif; fill: var(--ink); }
+.controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 1.5rem; padding: .25rem 1.5rem 1.5rem; }
+.size { display: grid; }
+.size span { display: flex; justify-content: space-between; gap: .5rem; }
+.size output { font-weight: 600; white-space: nowrap; }
+input[type=range] { width: 100%; height: 2rem; accent-color: var(--green); cursor: pointer; }
+.shades { grid-column: 1 / -1; border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.shades label { display: flex; align-items: center; gap: .5rem; padding: .35rem .8rem .35rem .4rem; cursor: pointer; border: 2px solid transparent; }
+.shades label:has(:checked) { border-color: var(--green); }
+.shades i { width: 1.75rem; height: 1.75rem; background: var(--c); }
+.button { display: inline-block; background: var(--marigold); color: var(--ink); font-weight: 600; font-size: 1.2rem; text-decoration: none; text-align: center; padding: .85rem 1.5rem; }
+.button:hover { background: #FFC54D; }
+.builder .button { grid-column: 1 / -1; }
+
+/* ---------- What we make ---------- */
+section { padding: clamp(3.5rem, 9vw, 7.5rem) var(--gap); }
+.range { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem); margin-top: clamp(2rem, 5vw, 3.5rem); }
+.range figure:first-child { grid-column: 1 / -1; }
+.range div { aspect-ratio: 4 / 3; background: var(--mist); overflow: hidden; }
+.also { margin-top: 3rem; font-size: 1.25rem; }
+.range h3 { font-size: 1.5rem; margin: 1rem 0 .35rem; }
+.range p { color: var(--muted); max-width: 46ch; }
+
+/* ---------- Promises ---------- */
+.promise { background: var(--mist); display: grid; grid-template-columns: 5fr 7fr; gap: 2rem clamp(2rem, 5vw, 5rem); }
+dl > div { display: grid; grid-template-columns: 12rem 1fr; gap: .25rem 2rem; padding: 1.25rem 0; border-top: 1px solid #B4C5BA; }
+dt { font-weight: 600; font-size: 1.25rem; line-height: 1.4; }
+dd { margin: 0; color: var(--muted); max-width: 48ch; }
+
+/* ---------- Visit ---------- */
+.visit { background: var(--green-deep); color: #fff; display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); }
+.visit h2 + p { margin-top: 1rem; color: #D5E3DB; }
+.phone { font: 700 clamp(2rem, 5.5vw, 4rem)/1.1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.phone:hover { color: var(--marigold); }
+address { font-style: normal; margin: 1.25rem 0 1.75rem; font-size: 1.25rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+footer { background: var(--green-deep); color: #B9CCC1; padding: 0 var(--gap) 2rem; font-size: 1rem; }
+
+@media (min-width: 601px) { .range figure:first-child div { aspect-ratio: 21 / 9; } }
+@media (max-width: 900px) {
+  .hero, .promise, .visit { grid-template-columns: minmax(0, 1fr); }
+  .hero p { max-width: 45ch; margin-top: 1rem; }
+}
+@media (max-width: 600px) {
+  .builder { margin: 0 calc(var(--gap) * -1); }
+  .controls { grid-template-columns: 1fr; gap: .5rem; padding: 0 var(--gap) 1.5rem; }
+  .range { grid-template-columns: 1fr; }
+  dl > div { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <header>
+    <a class="logo" href="#">Krish Furniture</a>
+    <nav aria-label="Main">
+      <a href="#make">What we make</a>
+      <a href="#visit">Visit us</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div>
+      <h1>Furniture made to fit your room</h1>
+      <p>Solid wood, built in Pokhara. Set the size you need and send it to us on WhatsApp.</p>
+    </div>
+
+    <form class="builder" id="builder" aria-label="Choose a size">
+      <fieldset class="pieces" aria-label="Piece">
+        <label><input type="radio" name="piece" value="table" checked>Table</label>
+        <label><input type="radio" name="piece" value="bed">Bed</label>
+        <label><input type="radio" name="piece" value="wardrobe">Wardrobe</label>
+        <label><input type="radio" name="piece" value="shelf">Shelf</label>
+      </fieldset>
+      <svg id="drawing" viewBox="0 0 640 460" role="img" aria-label="Front view of the piece"></svg>
+      <div class="controls">
+        <label class="size"><span><b id="wName">Width</b><output id="wOut"></output></span><input type="range" id="w"></label>
+        <label class="size"><span><b id="dName">Depth</b><output id="dOut"></output></span><input type="range" id="d"></label>
+        <label class="size"><span><b id="hName">Height</b><output id="hOut"></output></span><input type="range" id="h"></label>
+        <fieldset class="shades" aria-label="Wood shade">
+          <label><input type="radio" name="shade" value="Light"><i style="--c:#D9B27C"></i>Light</label>
+          <label><input type="radio" name="shade" value="Honey" checked><i style="--c:#B97A35"></i>Honey</label>
+          <label><input type="radio" name="shade" value="Walnut"><i style="--c:#7A4B28"></i>Walnut</label>
+          <label><input type="radio" name="shade" value="Dark"><i style="--c:#472C1C"></i>Dark</label>
+        </fieldset>
+        <a class="button" id="send" href="https://wa.me/9779801132234" target="_blank" rel="noopener">Send this size on WhatsApp</a>
+      </div>
+    </form>
+  </main>
+</div>
+
+<section id="make">
+  <h2>What we make</h2>
+  <div class="range">
+    <!-- To use your own photo, put it in the repo and change src, e.g. src="photos/sofa.jpg" -->
+    <figure>
+      <div><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&q=80" alt="Green velvet sofa on wooden legs" loading="lazy"></div>
+      <h3>Sofas</h3>
+      <p>Solid wood frames with upholstery you choose, for the room everyone ends up in.</p>
+    </figure>
+    <figure>
+      <div><img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?w=900&q=80" alt="Made bed between two bedside cabinets" loading="lazy"></div>
+      <h3>Beds</h3>
+      <p>Solid wood beds, with matching pieces for the rest of the bedroom.</p>
+    </figure>
+    <figure>
+      <div><img src="https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=900&q=80" alt="Beige upholstered chair" loading="lazy"></div>
+      <h3>Chairs</h3>
+      <p>For the dining table, the desk or a quiet corner.</p>
+    </figure>
+  </div>
+  <p class="also">We also make dining tables, wardrobes, shelves and cabinets. <a href="#builder">Choose a size</a> to ask for a price.</p>
+</section>
+
+<section class="promise">
+  <h2>What you can expect</h2>
+  <dl>
+    <div><dt>Solid wood</dt><dd>Every piece is built from solid wood that ages well.</dd></div>
+    <div><dt>7 year warranty</dt><dd>If something goes wrong with a piece we made, bring it back to us.</dd></div>
+    <div><dt>Custom orders</dt><dd>Bring a photo, a sketch or just the measurements.</dd></div>
+    <div><dt>Home delivery</dt><dd>We check each piece, deliver it and assemble it in your home.</dd></div>
+  </dl>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <h2>Come and see it in person</h2>
+    <p id="open">Open every day, 7 am to 7 pm.</p>
+  </div>
+  <div>
+    <a class="phone" href="tel:+9779801132234">+977 9801132234</a>
+    <address>Nadipur-3, Pokhara, Nepal</address>
+    <div class="actions">
+      <a class="button" href="https://wa.me/9779801132234" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Nadipur+Pokhara+Nepal" target="_blank" rel="noopener">Find Nadipur on Google Maps</a>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Krish Furniture. Website by <a href="/">Krish Shai</a></footer>
+
+<script>
+// Sizes are in feet: [smallest, largest, step, starting size]
+const PHONE = '9779801132234';
+const PIECES = {
+  table:    { w: [3, 8, .5, 6],   d: [2, 4, .5, 3],      h: [1.5, 3.5, .25, 2.5] },
+  bed:      { w: [3, 7, .5, 5],   d: [6, 7, .25, 6.5],   h: [2, 5, .25, 3.5], names: ['Width', 'Length', 'Headboard'] },
+  wardrobe: { w: [3, 8, .5, 5],   d: [1.5, 2.5, .25, 2], h: [5, 8, .5, 7] },
+  shelf:    { w: [2, 6, .5, 3.5], d: [.75, 1.5, .25, 1], h: [3, 8, .5, 6] }
+};
+const SHADES = { Light: ['#D9B27C', '#B98F57'], Honey: ['#B97A35', '#8F5A22'], Walnut: ['#7A4B28', '#573319'], Dark: ['#472C1C', '#2C1A10'] };
+const $ = id => document.getElementById(id);
+const form = $('builder');
+const feet = n => { const inch = Math.round(n * 12); return Math.floor(inch / 12) + ' ft' + (inch % 12 ? ' ' + inch % 12 + ' in' : ''); };
+const box = (x, y, w, h, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+
+function draw(piece, wFt, hFt, shade) {
+  const ft = 45, floor = 400, w = wFt * ft, h = hFt * ft, x = 385 - w / 2, y = floor - h;
+  const [c, dark] = SHADES[shade];
+  let s = '';
+  if (piece === 'table') {
+    s = box(x + 14, y + 12, 15, h - 12, c) + box(x + w - 29, y + 12, 15, h - 12, c) + box(x + 29, y + 12, w - 58, 16, dark) + box(x, y, w, 12, c);
+  } else if (piece === 'bed') {
+    s = box(x, y, w, h, dark) + box(x + 10, y + 10, w - 20, h - 10, c)
+      + box(x + 6, floor - 84, w - 12, 44, '#FFFFFF') + box(x + 6, floor - 62, w - 12, 22, '#F5B32E')
+      + box(x, floor - 44, w, 28, dark) + box(x + 4, floor - 16, 14, 16, dark) + box(x + w - 18, floor - 16, 14, 16, dark);
+  } else if (piece === 'wardrobe') {
+    const doors = Math.max(2, Math.round(wFt / 1.75)), gap = 5, dw = (w - gap * (doors + 1)) / doors;
+    s = box(x, y, w, h - 8, dark) + box(x + 8, floor - 8, w - 16, 8, dark);
+    for (let i = 0; i < doors; i++) {
+      const dx = x + gap + i * (dw + gap);
+      s += box(dx, y + gap, dw, h - 8 - gap * 2, c) + box(i % 2 ? dx + 7 : dx + dw - 11, y + h / 2 - 18, 4, 36, '#F5B32E');
+    }
+  } else {
+    const rows = Math.max(2, Math.round(hFt / 1.25)), t = 8, rh = (h - t) / rows;
+    s = box(x, y, w, h, dark) ;
+    for (let i = 0; i < rows; i++) s += box(x + t, y + t + i * rh, w - t * 2, rh - t, '#E6EDE8');
+    s += box(x, y, t, h, c) + box(x + w - t, y, t, h, c);
+    for (let i = 0; i <= rows; i++) s += box(x, y + i * rh, w, t, c);
+  }
+  const r = x + w + 16, b = floor + 18;
+  $('drawing').innerHTML =
+    `<rect x="24" y="${floor - 7 * ft}" width="${2.75 * ft}" height="${7 * ft}" fill="#D6E1DA"/><circle cx="132" cy="${floor - 3.2 * ft}" r="5" fill="#8FA79A"/>
+     <text x="86" y="${floor - 5 * ft}" text-anchor="middle" style="fill:#4B5F54">7 ft door</text>
+     <path d="M0 ${floor}H640" stroke="#14241C" stroke-width="2"/>${s}
+     <path d="M${x} ${b}H${x + w}M${x} ${b - 7}v14M${x + w} ${b - 7}v14M${r} ${y}V${floor}M${r - 7} ${y}h14M${r - 7} ${floor}h14" stroke="#14241C" stroke-width="2" fill="none"/>
+     <text x="${x + w / 2}" y="${b + 28}" text-anchor="middle">${feet(wFt)}</text>`;
+}
+
+function setPiece() {
+  const p = PIECES[form.piece.value];
+  ['w', 'd', 'h'].forEach((k, i) => {
+    const [min, max, step, value] = p[k];
+    Object.assign($(k), { min, max, step }); $(k).value = value;
+    $(k + 'Name').textContent = (p.names || ['Width', 'Depth', 'Height'])[i];
+  });
+  update();
+}
+
+function update() {
+  const piece = form.piece.value, shade = form.shade.value, lines = [];
+  for (const k of ['w', 'd', 'h']) {
+    $(k + 'Out').textContent = feet($(k).value);
+    lines.push($(k + 'Name').textContent + ': ' + feet($(k).value));
+  }
+  draw(piece, +$('w').value, +$('h').value, shade);
+  $('drawing').setAttribute('aria-label', `Front view of a ${piece}, ${lines.join(', ')}`);
+  const text = `Hello Krish Furniture, I would like a price for a ${piece}.\n${lines.join('\n')}\nShade: ${shade}`;
+  $('send').href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+}
+
+form.addEventListener('input', e => e.target.name === 'piece' ? setPiece() : update());
+form.addEventListener('submit', e => e.preventDefault());
+setPiece();
+
+// Show whether the shop is open now, in Nepal time
+const hour = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Kathmandu' }).format(new Date());
+$('open').textContent = (hour >= 7 && hour < 19 ? 'Open now until 7 pm.' : 'Closed now, opens at 7 am.') + ' We are here every day.';
+</script>
+</body>
+</html>
