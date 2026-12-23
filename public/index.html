@@ -14,13 +14,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232438E8'/%3E%3Cpath d='M8 6h5v8l7-8h6l-8 9 8 11h-6l-7-9v9H8z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* Change these to restyle the whole site */
 :root { --blue: #2438E8; --ink: #000; --grey: #5A5D66; --line: #D9DBE1; --pale: #EEF0FB; --gap: clamp(1.25rem, 4vw, 4rem); }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
-body { font: 400 1.125rem/1.55 Archivo, system-ui, sans-serif; color: var(--ink); background: #fff; }
+body { font: 400 1.125rem/1.55 Archivo, Mukta, system-ui, sans-serif; color: var(--ink); background: #fff; }
 a { color: inherit; text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 h2 { font-weight: 600; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1; letter-spacing: -.035em; }
@@ -31,7 +31,6 @@ section { padding: clamp(4rem, 9vw, 8rem) var(--gap); }
 .hero { min-height: 100svh; display: flex; flex-direction: column; padding: 0 var(--gap) clamp(1.5rem, 4vw, 3rem); }
 nav { display: flex; gap: 1.5rem; padding: 1.25rem 0; }
 nav a { text-decoration: none; padding: .35rem 0; }
-nav a:last-child { margin-left: auto; }
 nav a:hover { text-decoration: underline; }
 h1 { margin: auto 0 auto -.045em; padding: 1.5rem 0; font-size: clamp(5.5rem, 23vw, 25rem); line-height: .8; letter-spacing: -.045em; cursor: default; touch-action: pan-y; }
 h1 span { display: block; white-space: nowrap; }
@@ -40,6 +39,22 @@ h1 i { display: inline-block; font-style: normal; font-variation-settings: "wght
 .intro p { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.35; letter-spacing: -.01em; max-width: 34ch; }
 .button { display: inline-block; background: var(--blue); color: #fff; text-decoration: none; font-weight: 600; padding: .9rem 1.6rem; border-radius: 99px; }
 .button:hover { background: #000; }
+
+/* 3D character. A "perch" is a spot where he can stand */
+.stage { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+.perch { display: block; pointer-events: none; }
+.hero { position: relative; }
+.hero .perch { position: absolute; right: 9vw; bottom: clamp(8rem, 19vh, 12rem); width: 24rem; max-width: 36vw; height: min(66svh, 44vw); }
+.top { display: flex; justify-content: space-between; align-items: flex-end; }
+.top .perch { width: 11rem; height: 14rem; margin: -6rem 3vw 0 0; flex: none; }
+.work-top .perch { margin-right: calc(36% + 5rem); margin-bottom: calc(-1 * clamp(2rem, 5vw, 4rem)); }
+.skills .top .perch { margin-bottom: calc(-1 * clamp(2rem, 4vw, 3rem)); }
+.end { position: relative; }
+.end .perch { position: absolute; right: 6vw; bottom: 100%; width: 11rem; height: 14rem; }
+nav time { margin-left: auto; padding: .35rem 0; color: var(--grey); font-variant-numeric: tabular-nums; }
+nav button { font: inherit; font-weight: 600; color: var(--blue); background: none; border: 0; padding: .35rem 0; cursor: pointer; }
+nav button:hover { text-decoration: underline; }
+:lang(ne) h2, :lang(ne) h3, :lang(ne) .intro p { letter-spacing: 0; line-height: 1.35; }
 
 /* Work */
 .project { display: grid; grid-template-columns: 7fr 4fr; gap: 2rem clamp(2rem, 5vw, 5rem); margin-top: clamp(2rem, 5vw, 4rem); align-items: end; }
@@ -62,7 +77,7 @@ input[type=range] { flex: 1; min-width: 0; height: 2.5rem; accent-color: var(--b
 /* Skills */
 .skills { padding-top: 0; }
 .skills dl { margin-top: clamp(2rem, 4vw, 3rem); }
-.skills div { display: grid; grid-template-columns: 11rem 1fr; gap: .5rem 2rem; align-items: baseline; border-top: 1px solid var(--line); padding: 1.5rem 0; }
+.skills dl div { display: grid; grid-template-columns: 11rem 1fr; gap: .5rem 2rem; align-items: baseline; border-top: 1px solid var(--line); padding: 1.5rem 0; }
 .skills dt { color: var(--grey); }
 .skills dd { margin: 0; font-weight: 500; font-size: clamp(1.6rem, 4vw, 3.25rem); line-height: 1.15; letter-spacing: -.03em; }
 
@@ -76,7 +91,14 @@ footer { background: var(--blue); color: #fff; padding: 0 var(--gap) 2rem; }
 
 @media (max-width: 760px) {
   .intro, .project, .row, .end { grid-template-columns: minmax(0, 1fr); }
-  .skills div { grid-template-columns: 1fr; }
+  .skills dl div { grid-template-columns: 1fr; }
+  nav { gap: 1rem; font-size: 1rem; }
+  nav .far { display: none; }
+  h1 { margin: 1rem 0 0 -.045em; }
+  .hero .perch { position: static; flex: 1; min-height: 16rem; width: 100%; max-width: none; margin: -2rem 0 1.5rem; }
+  .work-top .perch, .top .perch { width: 8rem; height: 10rem; margin-right: 0; }
+  .end .perch { width: 7rem; height: 8.5rem; right: 1rem; }
+  .skills { padding-bottom: 10rem; }
   .intro .button { justify-self: start; }
   h1 { font-size: clamp(5rem, 30vw, 12rem); }
 }
@@ -90,10 +112,13 @@ footer { background: var(--blue); color: #fff; padding: 0 var(--gap) 2rem; }
   <nav aria-label="Main">
     <a href="#work">Work</a>
     <a href="#skills">Skills</a>
-    <a href="#studies">Studies</a>
-    <a href="https://github.com/krishshai">GitHub</a>
+    <a class="far" href="#studies">Studies</a>
+    <a class="far" href="https://github.com/krishshai">GitHub</a>
+    <time id="clock"></time>
+    <button id="lang" type="button" lang="ne">नेपाली</button>
   </nav>
   <h1 id="name" aria-label="Krish Shai"><span aria-hidden="true">Krish</span><span aria-hidden="true">Shai</span></h1>
+  <i class="perch" data-pose="wave"></i>
   <div class="intro">
     <p>I'm a BIT student in Pokhara, Nepal, learning to build websites from front to back.</p>
     <a class="button" href="#work">See my work</a>
@@ -102,7 +127,7 @@ footer { background: var(--blue); color: #fff; padding: 0 var(--gap) 2rem; }
 
 <main>
 <section id="work">
-  <h2>Work</h2>
+  <div class="top work-top"><h2>Work</h2><i class="perch" data-pose="stand"></i></div>
   <article class="project">
     <form class="demo" id="demo">
       <p class="price"><output id="final" aria-live="polite"></output><s id="full"></s></p>
@@ -145,7 +170,7 @@ footer { background: var(--blue); color: #fff; padding: 0 var(--gap) 2rem; }
 </section>
 
 <section class="skills" id="skills">
-  <h2>Skills</h2>
+  <div class="top"><h2>Skills</h2><i class="perch" data-pose="code"></i></div>
   <dl>
     <div><dt>Front end</dt><dd>HTML, CSS, JavaScript, React</dd></div>
     <div><dt>Back end</dt><dd>Node.js, Python, Django, C#, .NET</dd></div>
@@ -154,6 +179,7 @@ footer { background: var(--blue); color: #fff; padding: 0 var(--gap) 2rem; }
 </main>
 
 <section class="end">
+  <i class="perch" data-pose="cheer"></i>
   <div id="studies">
     <h2>Studies</h2>
     <p>Bachelor of Information Technology at Informatics College, Pokhara.</p>
@@ -188,6 +214,40 @@ function calculate() {
 demo.addEventListener('input', calculate);
 demo.addEventListener('submit', e => e.preventDefault());
 calculate();
+
+// Clock in Pokhara
+const clock = document.getElementById('clock');
+function tick() { clock.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kathmandu' }).format(new Date()) + ' Pokhara'; }
+tick(); setInterval(tick, 10000);
+
+// English and Nepali. Left side: the English text on the page. Right side: its Nepali
+const NEPALI = {
+  'Work': 'काम', 'Skills': 'सीप', 'Studies': 'पढाइ', 'GitHub': 'GitHub',
+  "I'm a BIT student in Pokhara, Nepal, learning to build websites from front to back.": 'म पोखरामा BIT पढ्दै छु र वेबसाइट सुरुदेखि अन्त्यसम्म बनाउन सिक्दै छु।',
+  'See my work': 'मेरो काम हेर्नुहोस्',
+  'Discount calculator': 'छुट क्याल्कुलेटर',
+  'Pick a discount and the price follows. I wrote the original in C#, where each discount is a method passed in as a delegate.': 'छुट छान्नुहोस्, मूल्य आफैँ बदलिन्छ। यो मैले पहिले C# मा लेखेको थिएँ, जहाँ हरेक छुट delegate बाट पठाइने method हो।',
+  'See the C# code': 'C# कोड हेर्नुहोस्', 'See the code': 'कोड हेर्नुहोस्',
+  'Blazor and MAUI app': 'Blazor र MAUI एप',
+  'An app with its own profile page, made with .NET MAUI and Blazor.': 'प्रोफाइल पेज भएको एप, .NET MAUI र Blazor मा बनाएको।',
+  'Object-oriented programming': 'Object-oriented programming',
+  'A bank account, vehicles and devices that show encapsulation, inheritance, abstraction and polymorphism.': 'बैंक खाता, सवारी साधन र उपकरणका उदाहरणबाट encapsulation, inheritance, abstraction र polymorphism।',
+  'Classes and methods': 'Class र method',
+  'Constructors, records, enums and the different ways to pass a value into a method.': 'Constructor, record, enum र method मा मान पठाउने विभिन्न तरिका।',
+  'Front end': 'फ्रन्ट एन्ड', 'Back end': 'ब्याक एन्ड',
+  'Bachelor of Information Technology at Informatics College, Pokhara.': 'इन्फर्मेटिक्स कलेज, पोखरामा Bachelor of Information Technology।',
+  'Follow along': 'सँगै हेर्नुहोस्',
+  'I put my projects on GitHub as I build them.': 'म आफ्ना प्रोजेक्ट बनाउँदै GitHub मा राख्छु।'
+};
+const words = [...document.querySelectorAll('nav a, h2, h3, main p, .intro p, .end p, .button, .row a, dt')].filter(e => NEPALI[e.textContent]).map(e => [e, e.textContent]);
+const lang = document.getElementById('lang');
+lang.addEventListener('click', () => {
+  const nepali = document.documentElement.lang !== 'ne';
+  document.documentElement.lang = nepali ? 'ne' : 'en';
+  words.forEach(([e, english]) => { e.textContent = nepali ? NEPALI[english] : english; });
+  lang.textContent = nepali ? 'English' : 'नेपाली'; lang.lang = nepali ? 'en' : 'ne';
+});
 </script>
+<script type="module" src="character.js"></script>
 </body>
 </html>
