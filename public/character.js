@@ -2,7 +2,7 @@
 // Places he can stand are the elements with class "perch" in index.html.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js';
 
-const COLORS = { skin: '#C68A62', hair: '#17120F', hoodie: '#2438E8', trousers: '#1B1D26', shoe: '#FFFFFF', sole: '#C9CEDC', metal: '#D5D9E4' };
+const COLORS = { skin: '#F6D3B8', hair: '#17120F', hoodie: '#2438E8', trousers: '#1B1D26', shoe: '#FFFFFF', sole: '#C9CEDC', metal: '#D5D9E4' };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const perches = [...document.querySelectorAll('.perch')];
 
@@ -19,7 +19,7 @@ scene.add(new THREE.HemisphereLight('#FFFFFF', '#B9BEDD', 2.1));
 
 // ---------- Building the body ----------
 const mat = (color, roughness = .75) => new THREE.MeshStandardMaterial({ color, roughness });
-const M = { skin: mat(COLORS.skin, .6), hair: mat(COLORS.hair, .5), hoodie: mat(COLORS.hoodie, .85), trousers: mat(COLORS.trousers, .9), shoe: mat(COLORS.shoe, .5), sole: mat(COLORS.sole), black: mat('#0B0A0A', .15), white: mat('#FFFFFF', .4), metal: mat(COLORS.metal, .35), lip: mat('#7A3B2C') };
+const M = { skin: mat(COLORS.skin, .6), hair: mat(COLORS.hair, .5), hoodie: mat(COLORS.hoodie, .85), trousers: mat(COLORS.trousers, .9), shoe: mat(COLORS.shoe, .5), sole: mat(COLORS.sole), black: mat('#0B0A0A', .15), white: mat('#FFFFFF', .4), metal: mat(COLORS.metal, .35), lip: mat('#B4564A') };
 const group = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
 function part(parent, geometry, material, [x, y, z] = [0, 0, 0], [sx, sy, sz] = [1, 1, 1], [rx, ry, rz] = [0, 0, 0]) {
   const m = new THREE.Mesh(geometry, material);
